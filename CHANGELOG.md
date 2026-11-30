@@ -6,6 +6,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+### Changed
+
+- `CLAUDE.md`: code navigation and review with Graphify (which tool when, checking a result's
+  commit, impact and callers before a change, tests to run, verdicts on its pull request findings),
+  as in the other Socrate repositories.
+
 ## [1.7.4] - 2026-11-26
 
 Security patch release: replacing the MFA recovery codes asks for the password and a current
