@@ -6,6 +6,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+### Security
+
+- **Development dependencies: `cross-spawn` 7.1.2 and `ws` 8.23.1** (lockfile only). Two new
+  advisories made the npm audit gate fail on `main`: `cross-spawn` up to 7.1.0 (critical, command
+  injection on Windows, through `eslint` and `@vue/test-utils`) and `ws` up to 8.22.2 (high,
+  memory exhaustion, through `happy-dom`). Both are build and test tools only; neither reaches the
+  built console or the BFF.
+
 ### Changed
 
 - `CLAUDE.md`: code navigation and review with Graphify (which tool when, checking a result's
