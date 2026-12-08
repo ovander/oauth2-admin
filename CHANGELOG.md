@@ -6,6 +6,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+## [1.7.5] - 2026-12-08
+
+Security patch release: the BFF is built with Go 1.27.5 (standard-library fixes in `net/http`,
+`mime`, `mime/multipart` and `encoding/json`), and two development dependencies are updated for new
+npm advisories. **Deploy notes:** rebuild and redeploy the BFF; no environment variable, Caddy or
+CSP change; works with the same Socrate versions as v1.7.4.
+
 ### Security
 
 - **Development dependencies: `cross-spawn` 7.1.2 and `ws` 8.23.1** (lockfile only). Two new
