@@ -8,6 +8,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ### Security
 
+- **Development dependencies: `cross-spawn` 7.1.2 and `ws` 8.23.1** (lockfile only). Two new
+  advisories made the npm audit gate fail on `main`: `cross-spawn` up to 7.1.0 (critical, command
+  injection on Windows, through `eslint` and `@vue/test-utils`) and `ws` up to 8.22.2 (high,
+  memory exhaustion, through `happy-dom`). Both are build and test tools only; neither reaches the
+  built console or the BFF.
+
 - **The BFF is built with Go 1.27.5** (`go 1.27.5` in `bff/go.mod`, `golang:1.27.5-alpine`). Go
   1.27.5 fixes standard-library vulnerabilities in `net/http`, `mime`, `mime/multipart` and
   `encoding/json`, which the BFF, an HTTP server and proxy, links: rebuild and redeploy. No code
