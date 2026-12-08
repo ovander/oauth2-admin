@@ -6,6 +6,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+### Security
+
+- **The BFF is built with Go 1.27.5** (`go 1.27.5` in `bff/go.mod`, `golang:1.27.5-alpine`). Go
+  1.27.5 fixes standard-library vulnerabilities in `net/http`, `mime`, `mime/multipart` and
+  `encoding/json`, which the BFF, an HTTP server and proxy, links: rebuild and redeploy. No code
+  change.
+
 ### Changed
 
 - `CLAUDE.md`: code navigation and review with Graphify (which tool when, checking a result's
