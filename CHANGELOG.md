@@ -6,6 +6,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+### Changed
+
+- Dependabot (`.github/dependabot.yml`) proposes the npm, BFF Go module (`bff/`) and GitHub
+  Actions updates weekly, minor and patch updates grouped, as in ovander/go-oauth2. The console
+  had none, so its dependencies were only updated by hand. The Go toolchain stays a manual,
+  coordinated change (go.mod, CI and the Dockerfile image).
+
 ## [1.7.5] - 2026-12-08
 
 Security patch release: the BFF is built with Go 1.27.5 (standard-library fixes in `net/http`,
