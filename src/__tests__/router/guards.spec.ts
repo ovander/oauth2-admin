@@ -46,7 +46,11 @@ interface RouteLocation {
   name?:    string
 }
 
-/** runGuard is router.ts's beforeEach: guardNavigation, then next. */
+/**
+ * runGuard runs guardNavigation and reports its answer through `next`, so each
+ * test reads as the navigation's outcome. router.ts returns the answer to the
+ * router instead; router.spec.ts covers that wiring.
+ */
 async function runGuard(
   to:   RouteLocation,
   next: GuardNext,

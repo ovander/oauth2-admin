@@ -8,6 +8,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ### Changed
 
+- The router's navigation guard returns its decision instead of calling the `next()` callback,
+  which vue-router 5 deprecates (`VUE_ROUTER_R0025`) ahead of removing it. Same behaviour: a
+  returned location redirects, nothing proceeds, an error cancels the navigation.
+  `src/__tests__/router/router.spec.ts` covers that wiring on the real router.
+
+### Changed
+
 - Dependabot (`.github/dependabot.yml`) proposes the npm, BFF Go module (`bff/`) and GitHub
   Actions updates weekly, minor and patch updates grouped, as in ovander/go-oauth2. The console
   had none, so its dependencies were only updated by hand. The Go toolchain stays a manual,
