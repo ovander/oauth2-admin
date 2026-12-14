@@ -6,7 +6,23 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+## [1.7.6] - 2026-12-14
+
+Maintenance release: vue-router 5 and this week's dependency updates, the router's navigation
+guard rewritten for vue-router 5 (same behaviour), and Dependabot. **Deploy notes:** rebuild and
+redeploy the SPA and the BFF. The build needs Node 24 (npm 11), as `.nvmrc` and `engines` already
+say: since vue-router 5, `npm ci` with npm 10 (Node 22) fails on an optional pinia peer
+dependency. No environment variable, Caddy or CSP change; works with the same Socrate versions as
+v1.7.5.
+
 ### Changed
+
+- **Dependencies.** vue-router 4.6.4 → 5.7.0 (#89); the npm production group (axios 1.22, chart.js
+  4.6.3, date-fns 4.4, primevue 4.5.5, vue 3.5.47) and development group (Playwright 1.66,
+  `@tailwindcss/postcss` 4.3.5, `@vue/test-utils` 2.6, autoprefixer 10.7.1, postcss 8.5.34,
+  typescript-eslint 8.75); the BFF on backendkit 1.29.0 (additive releases: no change for this
+  BFF); CI on `actions/checkout`, `setup-node`, `setup-go` and `upload-artifact` v7 and
+  `golangci-lint-action` v9.
 
 - Dependabot groups the packages that must move together, major versions included: vitest with
   `@vitest/*`, pinia with `@pinia/*`. Alone, a major bump of one side failed `npm ci` on the
