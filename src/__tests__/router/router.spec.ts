@@ -52,6 +52,8 @@ describe('router.ts navigation guard', () => {
 
   it('does not use the deprecated next() callback', async () => {
     await router.push('/apps')
+    // The guard must have run, or the absence of a warning proves nothing.
+    expect(guard).toHaveBeenCalledWith(expect.objectContaining({ name: 'Applications' }), expect.anything())
     const deprecations = warn.mock.calls.filter((args) => args.some((a) => /next\(\)|R0025/.test(String(a))))
     expect(deprecations).toEqual([])
   })
