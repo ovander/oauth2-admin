@@ -34,6 +34,7 @@ describe('router.ts navigation guard', () => {
 
   it('proceeds when guardNavigation returns undefined', async () => {
     await router.push('/apps')
+    expect(guard).toHaveBeenCalledWith(expect.objectContaining({ name: 'Applications' }), expect.anything())
     expect(router.currentRoute.value.name).toBe('Applications')
     expect(document.title).toBe('Applications | Socrate')
   })
