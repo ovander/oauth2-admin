@@ -8,12 +8,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ### Changed
 
+- Dependabot groups the packages that must move together, major versions included: vitest with
+  `@vitest/*`, pinia with `@pinia/*`. Alone, a major bump of one side failed `npm ci` on the
+  peer dependency. PrimeVue major versions are ignored until that migration is planned; its
+  minor and patch updates still come.
+
 - The router's navigation guard returns its decision instead of calling the `next()` callback,
   which vue-router 5 deprecates (`VUE_ROUTER_R0025`) ahead of removing it. Same behaviour: a
   returned location redirects, nothing proceeds, an error cancels the navigation.
   `src/__tests__/router/router.spec.ts` covers that wiring on the real router.
-
-### Changed
 
 - Dependabot (`.github/dependabot.yml`) proposes the npm, BFF Go module (`bff/`) and GitHub
   Actions updates weekly, minor and patch updates grouped, as in ovander/go-oauth2. The console
