@@ -61,13 +61,14 @@ const router = createRouter({
 })
 
 // ─── Navigation guards ────────────────────────────────────────────────────────
-router.beforeEach(async (to, _from, next) => {
+// The guard returns its answer (a location redirects, undefined proceeds)
+// instead of calling the `next()` callback, which vue-router 5 deprecates.
+router.beforeEach(async (to) => {
   // Update document title
   const title = to.meta.title as string | undefined
   document.title = title ? `${title} | Socrate` : 'Socrate — Superadmin Portal'
 
-  const redirect = await guardNavigation(to, useAuthStore())
-  return redirect ? next(redirect) : next()
+  return await guardNavigation(to, useAuthStore())
 })
 
 export default router
