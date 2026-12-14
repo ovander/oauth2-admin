@@ -1,8 +1,10 @@
 /**
- * Tests for Vue Router navigation guards in src/router/router.ts
+ * Tests for guardNavigation (src/router/guard.ts), the decision router.ts's
+ * beforeEach returns to the router.
  *
- * We test the guard logic by directly exercising the beforeEach callback
- * rather than mounting the full router, which is faster and more precise.
+ * We call guardNavigation directly rather than mounting the full router, which
+ * is faster and more precise. router.spec.ts covers the wiring on the real
+ * router: the returned redirect is followed, an error cancels the navigation.
  *
  * Security relevance:
  *  password change — a forced-password-change gate must redirect EVERY route
