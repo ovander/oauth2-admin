@@ -6,6 +6,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+### Changed
+
+- **pinia 4, `@pinia/testing` 2, vite 7 and `@vitejs/plugin-vue` 6, together.** vue-router 5 (since
+  v1.7.6) declares optional peers `pinia ^3 || ^4` and `vite ^7.3 || ^8`; on pinia 2 and vite 6 any
+  fresh `npm install` failed with `ERESOLVE`, and `npm ci` worked only with npm 11. With these four
+  moved together the tree resolves cleanly and `npm ci` works with npm 10 again. Dependabot could
+  not move them as a set (#95, #98). No source change.
+
 ## [1.7.6] - 2026-12-14
 
 Maintenance release: vue-router 5 and this week's dependency updates, the router's navigation
