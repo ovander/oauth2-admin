@@ -12,6 +12,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
   peer, so Dependabot's plugin-only update (#104) failed `npm ci` with `ERESOLVE`. Lint tooling only:
   the same 28 warnings (`no-explicit-any`) as before, no new error. ESLint itself stays on 9.
 
+- Dependabot holds major updates of msw: with msw 3 (#105), the tests' axios requests (happy-dom
+  `XMLHttpRequest`) reach the network instead of the mock handlers and 84 of 333 tests fail. Test
+  tooling only; moved by hand later. Minor and patch updates still come.
+
 ## [1.7.7] - 2026-12-16
 
 Maintenance release: pinia 4 and vite 8 (vue-router 5 needs pinia 3 or 4 and vite 7.3 or later),
