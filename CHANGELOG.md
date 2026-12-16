@@ -18,6 +18,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
   moved together the tree resolves cleanly and `npm ci` works with npm 10 again. Dependabot could
   not move them as a set (#95, #98). No source change.
 
+- Dependabot holds major updates of TypeScript, `@types/node` and ESLint (`eslint`, `@eslint/*`), as
+  it does for PrimeVue: TypeScript 7 breaks vue-tsc, `@types/node` moves with the Node major the
+  console runs on, and ESLint 10's new recommended rules need code changes. Minor and patch updates
+  still come.
+
 ## [1.7.6] - 2026-12-14
 
 Maintenance release: vue-router 5 and this week's dependency updates, the router's navigation
