@@ -8,6 +8,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ### Changed
 
+- **`eslint-plugin-vue` 10 and `vue-eslint-parser` 10, together.** The plugin requires parser 10 as a
+  peer, so Dependabot's plugin-only update (#104) failed `npm ci` with `ERESOLVE`. Lint tooling only:
+  the same 28 warnings (`no-explicit-any`) as before, no new error. ESLint itself stays on 9.
+
 - Dependabot holds major updates of msw: with msw 3 (#105), the tests' axios requests (happy-dom
   `XMLHttpRequest`) reach the network instead of the mock handlers and 84 of 333 tests fail. Test
   tooling only; moved by hand later. Minor and patch updates still come.
