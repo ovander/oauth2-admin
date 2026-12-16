@@ -6,11 +6,11 @@ module github.com/ovander/oauth2-admin/bff
 // bff/Dockerfile's golang image drift apart.
 go 1.27.5
 
-require github.com/ovander/backendkit v1.29.0
+require github.com/ovander/backendkit v1.30.0
 
 require (
 	github.com/google/uuid v1.6.0 // indirect
-	github.com/sirupsen/logrus v1.9.3 // indirect
-	golang.org/x/sync v0.22.0 // indirect
-	golang.org/x/sys v0.47.0 // indirect
+	github.com/sirupsen/logrus v1.10.2 // indirect
+	golang.org/x/sync v0.25.0 // indirect
+	golang.org/x/sys v0.48.0 // indirect
 )
