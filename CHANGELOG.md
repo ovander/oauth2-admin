@@ -8,6 +8,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ### Changed
 
+- **The BFF is on backendkit v1.30.0** (from v1.29.0): no API change; its dependency minimums
+  bring logrus 1.10.2 (from 1.9.3), `golang.org/x/sync` 0.25.0 and `golang.org/x/sys` 0.48.0 into
+  the BFF. No code change.
+
 - **vitest 5 and `@vitest/coverage-v8` 5, together.** coverage-v8 pins the exact vitest version as a
   peer, so Dependabot's vitest-only update (#94) failed `npm ci` with `ERESOLVE`. Test tooling only;
   the same 333 tests pass and coverage is unchanged (96.02 % statements, 89.01 % branches).
