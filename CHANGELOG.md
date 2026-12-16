@@ -6,7 +6,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+## [1.7.8] - 2026-12-16
+
+Maintenance release: `@vueuse/core` 15 and primeicons 8, with development tooling updates
+(TypeScript 5.9, `eslint-plugin-vue` 10). **Deploy notes:** rebuild and redeploy the SPA and the
+BFF. No environment variable, Caddy or CSP change; works with the same Socrate versions as v1.7.7.
+
 ### Changed
+
+- **Dependencies.** `@vueuse/core` 15.1.0 (#103: the session idle timer's `useIdle` keeps its
+  signature), primeicons 8.1.0 (#113: icons added, none removed; every icon the console uses is
+  still there), and for development TypeScript 5.9, msw 2.15, `@types/node` 25.9 and `@eslint/js`
+  9.39.5 (#114) and globals 17 (#106).
 
 - **`eslint-plugin-vue` 10 and `vue-eslint-parser` 10, together.** The plugin requires parser 10 as a
   peer, so Dependabot's plugin-only update (#104) failed `npm ci` with `ERESOLVE`. Lint tooling only:
