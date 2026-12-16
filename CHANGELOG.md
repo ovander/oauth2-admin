@@ -6,7 +6,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+## [1.7.7] - 2026-12-16
+
+Maintenance release: pinia 4 and vite 7 (the peers vue-router 5 asks for), vitest 5, and the BFF on
+backendkit v1.30.0 (logrus 1.10.2). **Deploy notes:** rebuild and redeploy the SPA and the BFF.
+`npm ci` works with npm 10 (Node 22) again; the release kit still asks for Node 24. No environment
+variable, Caddy or CSP change; works with the same Socrate versions as v1.7.6.
+
 ### Changed
+
+- **Dependencies.** vue-router 5.7.1 (#96).
 
 - **The BFF is on backendkit v1.30.0** (from v1.29.0): no API change; its dependency minimums
   bring logrus 1.10.2 (from 1.9.3), `golang.org/x/sync` 0.25.0 and `golang.org/x/sys` 0.48.0 into
