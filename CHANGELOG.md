@@ -6,6 +6,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+### Changed
+
+- **`eslint-plugin-vue` 10 and `vue-eslint-parser` 10, together.** The plugin requires parser 10 as a
+  peer, so Dependabot's plugin-only update (#104) failed `npm ci` with `ERESOLVE`. Lint tooling only:
+  the same 28 warnings (`no-explicit-any`) as before, no new error. ESLint itself stays on 9.
+
 ## [1.7.7] - 2026-12-16
 
 Maintenance release: pinia 4 and vite 8 (vue-router 5 needs pinia 3 or 4 and vite 7.3 or later),
