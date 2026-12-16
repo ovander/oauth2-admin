@@ -51,6 +51,10 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@eslint/*"
         update-types: ["version-update:semver-major"]
+      # msw 3: with its Node server, the tests' axios requests (happy-dom XMLHttpRequest) reach
+      # the network instead of the handlers (84 of 333 tests fail). Test tooling, moved by hand.
+      - dependency-name: "msw"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: gomod
     directory: /bff
