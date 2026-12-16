@@ -8,6 +8,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ### Changed
 
+- **vitest 5 and `@vitest/coverage-v8` 5, together.** coverage-v8 pins the exact vitest version as a
+  peer, so Dependabot's vitest-only update (#94) failed `npm ci` with `ERESOLVE`. Test tooling only;
+  the same 333 tests pass and coverage is unchanged (96.02 % statements, 89.01 % branches).
+
 - **pinia 4, `@pinia/testing` 2, vite 7 and `@vitejs/plugin-vue` 6, together.** vue-router 5 (since
   v1.7.6) declares optional peers `pinia ^3 || ^4` and `vite ^7.3 || ^8`; on pinia 2 and vite 6 any
   fresh `npm install` failed with `ERESOLVE`, and `npm ci` worked only with npm 11. With these four
