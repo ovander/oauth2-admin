@@ -8,12 +8,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [1.7.7] - 2026-12-16
 
-Maintenance release: pinia 4 and vite 7 (the peers vue-router 5 asks for), vitest 5, and the BFF on
-backendkit v1.30.0 (logrus 1.10.2). **Deploy notes:** rebuild and redeploy the SPA and the BFF.
+Maintenance release: pinia 4 and vite 8 (vue-router 5 needs pinia 3 or 4 and vite 7.3 or later),
+vitest 5, and the BFF on backendkit v1.30.0 (logrus 1.10.2). **Deploy notes:** rebuild and redeploy the SPA and the BFF.
 `npm ci` works with npm 10 (Node 22) again; the release kit still asks for Node 24. No environment
 variable, Caddy or CSP change; works with the same Socrate versions as v1.7.6.
 
 ### Changed
+
+- **vite 8** (from 7): the build tool, which now bundles the SPA with Rolldown. The build still
+  loads one external module script, with no inline script or style and no `eval`, so the CSP
+  (`script-src 'self'`) is unchanged.
 
 - **Dependencies.** vue-router 5.7.1 (#96).
 
