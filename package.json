@@ -41,7 +41,7 @@
     "autoprefixer": "^10.7.1",
     "eslint": "^9.39.4",
     "eslint-plugin-vue": "^10.13.0",
-    "globals": "^15.15.0",
+    "globals": "^17.15.0",
     "happy-dom": "^21.0.4",
     "msw": "^2.15.0",
     "postcss": "^8.5.34",
