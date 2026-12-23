@@ -6,6 +6,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+### Changed
+
+- **The BFF is on backendkit v1.32.1** (from v1.30.0). No code change and no behaviour change: what
+  changed since v1.30.0 is in packages the BFF does not use (`jwtauth`, its `ScopeGuard` and its
+  cold-start JWKS fix) or is opt-in (`bff.CookieConfig.Lax`, not set: the session cookie stays
+  `SameSite=Strict`). No other module moves.
+
 ## [1.7.8] - 2026-12-16
 
 Maintenance release: `@vueuse/core` 15 and primeicons 8, with development tooling updates
