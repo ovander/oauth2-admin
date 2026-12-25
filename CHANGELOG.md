@@ -6,7 +6,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+## [1.7.9] - 2026-12-25
+
+Maintenance release: patch updates of `vue`, `vue-router` and `pinia`, development tooling
+(`vue-tsc` 3), and the BFF on backendkit v1.32.1. **Deploy notes:** rebuild and redeploy the SPA
+and the BFF. No environment variable, Caddy or CSP change; works with the same Socrate versions as
+v1.7.8.
+
 ### Changed
+
+- **Dependencies.** `vue` 3.5.48 and `vue-router` 5.7.5 (#118), `pinia` 4.1.1 (#117), and for
+  development `vue-tsc` 3.4.3 (#120, a major: the type-check and build pass unchanged with TypeScript
+  5.9), `@pinia/testing` 2.0.3, `@playwright/test` 1.66.1, `@vitejs/plugin-vue` 6.1.2 and
+  `typescript-eslint` 8.76.0 (#119).
 
 - **The BFF is on backendkit v1.32.1** (from v1.30.0). No code change and no behaviour change: what
   changed since v1.30.0 is in packages the BFF does not use (`jwtauth`, its `ScopeGuard` and its
