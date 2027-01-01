@@ -6,6 +6,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+### Security
+
+- **`ws` 8.23.4 and `js-yaml` 4.4.0, together.** New advisories rated high (two denials of service in
+  `ws`, one in `js-yaml`) made the npm audit check fail on `main`. Dependabot's separate updates (#127,
+  #128) each kept failing on the other's package, so they move in one change. Both are development
+  dependencies only: neither is in the built console. Deploy note: none.
+
 ## [1.7.9] - 2026-12-25
 
 Maintenance release: patch updates of `vue`, `vue-router` and `pinia`, development tooling
